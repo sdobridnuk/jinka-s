@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tasks"
+  ],
+  "properties": {
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "TaskID",
+          "Title",
+          "Description",
+          "Kind",
+          "Dependencies",
+          "SourcePaths",
+          "AssignedProfileID",
+          "Acceptance"
+        ],
+        "properties": {
+          "TaskID": {
+            "type": "string",
+            "enum": [
+              "architecture",
+              "coding",
+              "testing",
+              "review",
+              "integration"
+            ]
+          },
+          "Title": {
+            "type": "string"
+          },
+          "Description": {
+            "type": "string"
+          },
+          "Kind": {
+            "type": "string",
+            "enum": [
+              "coding",
+              "test",
+              "review",
+              "integration"
+            ]
+          },
+          "Dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "SourcePaths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "AssignedProfileID": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "Acceptance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "artifacts",
+              "tests"
+            ],
+            "properties": {
+              "artifacts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tests": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "EvidenceID",
+                    "command",
+                    "args"
+                  ],
+                  "properties": {
+                    "EvidenceID": {
+                      "type": "string"
+                    },
+                    "command": {
+                      "type": "string"
+                    },
+                    "args": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

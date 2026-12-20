@@ -1,0 +1,272 @@
+{
+  "weights": {
+    "Quality": 0.5,
+    "Latency": 0.25,
+    "Cost": 0.2,
+    "Reliability": 0.05
+  },
+  "tiers": {
+    "L1": [],
+    "L2": [],
+    "L3": []
+  },
+  "supervisor": {
+    "tier": "L3",
+    "enabled": false,
+    "profileID": "DEEPSEEK_FLASH_LOW"
+  },
+  "workers": {
+    "defaultTier": "L1",
+    "escalation": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "profileIDs": [],
+    "allowL3": false,
+    "poolConfigured": false
+  },
+  "profiles": [
+    {
+      "ProfileID": "DEEPSEEK_FLASH_LOW",
+      "Provider": "deepseek",
+      "Runtime": "DirectAPI",
+      "ModelID": "deepseek-flash",
+      "ReasoningMode": "low",
+      "ReasoningEffort": "low",
+      "Tier": "UNRATED",
+      "ProposedTier": "L1",
+      "CapabilityStatus": "API_LIVE_CONFIRMED",
+      "AuthStatus": "CONFIRMED",
+      "Availability": "AVAILABLE",
+      "Capabilities": [
+        "read_file",
+        "write_file",
+        "json"
+      ],
+      "ToolCalling": true,
+      "JSONSupport": true,
+      "TokenUsageVisibility": "API_RESPONSE",
+      "CostVisibility": "TARIFF_ESTIMATE_ONLY",
+      "QualityScore": 50,
+      "LatencyScore": null,
+      "CostScore": null,
+      "ReliabilityScore": null,
+      "LatencyP50": 2456.5,
+      "LatencyP95": null,
+      "CostPerSuccessfulTask": null,
+      "QuotaConsumption": null,
+      "BenchmarkStatus": "PROVISIONAL",
+      "LastBenchmarkedAt": "2026-11-15",
+      "BillingClass": "direct_api",
+      "SpeedVariant": "STANDARD",
+      "EndpointProfile": "deepseek_chat",
+      "EstimatedCost": 0.10309204284000001,
+      "ActualCost": null,
+      "QuotaUsage": null
+    },
+    {
+      "ProfileID": "KIMI_CODE_K3_LOW",
+      "Provider": "kimi",
+      "Runtime": "DirectAPI",
+      "ModelID": "k3",
+      "ReasoningMode": "low",
+      "ReasoningEffort": "low",
+      "SpeedVariant": "STANDARD",
+      "EndpointProfile": "kimi_code",
+      "Tier": "UNRATED",
+      "ProposedTier": "L1",
+      "CapabilityStatus": "HTTP_200_TOOL_LIMIT",
+      "AuthStatus": "CONFIRMED",
+      "Availability": "UNAVAILABLE",
+      "Capabilities": [
+        "read_file",
+        "write_file",
+        "json"
+      ],
+      "ToolCalling": true,
+      "JSONSupport": true,
+      "TokenUsageVisibility": "API_RESPONSE",
+      "CostVisibility": "UNKNOWN",
+      "QualityScore": null,
+      "LatencyScore": null,
+      "CostScore": null,
+      "ReliabilityScore": null,
+      "LatencyP50": null,
+      "LatencyP95": null,
+      "EstimatedCost": null,
+      "ActualCost": null,
+      "QuotaUsage": null,
+      "CostPerSuccessfulTask": null,
+      "QuotaConsumption": null,
+      "BenchmarkStatus": "UNBENCHMARKED",
+      "LastBenchmarkedAt": null,
+      "BillingClass": "included_quota",
+      "Enabled": false
+    },
+    {
+      "ProfileID": "OC_KIMI_CODE_PLAN_GLOBAL_K3_LOW_CAB89E7",
+      "Provider": "kimi",
+      "Runtime": "OpenCodeCLI",
+      "ModelID": "kimi-code-plan-global/k3",
+      "ReasoningMode": "low",
+      "ReasoningEffort": "low",
+      "SpeedVariant": "STANDARD",
+      "EndpointProfile": "opencode",
+      "Tier": "UNRATED",
+      "ProposedTier": "UNRATED",
+      "CapabilityStatus": "REAL_REQUEST_CONFIRMED",
+      "AuthStatus": "CONFIRMED",
+      "Availability": "AVAILABLE",
+      "Capabilities": [
+        "read_file",
+        "write_file"
+      ],
+      "ToolCalling": true,
+      "JSONSupport": null,
+      "TokenUsageVisibility": "UNKNOWN",
+      "CostVisibility": "UNKNOWN",
+      "QualityScore": null,
+      "LatencyScore": null,
+      "CostScore": null,
+      "ReliabilityScore": null,
+      "LatencyP50": null,
+      "LatencyP95": null,
+      "CostPerSuccessfulTask": null,
+      "QuotaConsumption": null,
+      "BenchmarkStatus": "UNBENCHMARKED",
+      "LastBenchmarkedAt": null,
+      "BillingClass": "opencode_provider",
+      "EstimatedCost": null,
+      "ActualCost": null,
+      "QuotaUsage": null,
+      "ProviderID": "kimi-code-plan-global",
+      "VariantID": "low",
+      "Enabled": true
+    }
+  ],
+  "schemaVersion": 1,
+  "InterfaceLanguage": "en-US",
+  "DocumentationLanguages": [
+    "EN",
+    "RU",
+    "CN"
+  ],
+  "DocumentationRoot": "docs",
+  "projectOnboarding": {
+    "enabled": true,
+    "detectGitRoot": true,
+    "offerRegistration": true,
+    "defaultPrompt": "EN_PROJECT_AUDIT",
+    "autoPopulatePrompt": true,
+    "autoExecute": false,
+    "contextLanguages": [
+      "EN",
+      "RU",
+      "CN"
+    ]
+  },
+  "runtime": {
+    "wishes": "../runtime/wishes",
+    "archive": "../runtime/archive",
+    "logs": "../runtime/logs",
+    "memory": "../runtime/memory",
+    "temp": "../runtime/temp",
+    "protocol": "../runtime/protocols/jinka.txt",
+    "pid": "../runtime/jinka.pid",
+    "threads": 2,
+    "intervalMs": 5000,
+    "pauseMs": 60000,
+    "slackSeconds": 5,
+    "throttlePercent": 15,
+    "tui": false,
+    "stop": "../runtime/stop.request",
+    "missions": "../runtime/missions",
+    "worktrees": "../runtime/worktrees",
+    "projectData": "../runtime/projects"
+  },
+  "agent": {
+    "profileID": "DEEPSEEK_FLASH_LOW",
+    "role": "worker",
+    "engine": "codex",
+    "executable": "codex"
+  },
+  "fallback": {
+    "enabled": false
+  },
+  "limits": {
+    "maxCompletedJobs": null,
+    "maxToolTurns": 20
+  },
+  "providers": {
+    "codex": {
+      "runtime": "CodexCLI",
+      "credentialSource": "existing Codex CLI sign-in"
+    },
+    "deepseek": {
+      "runtime": "DirectAPI",
+      "credentialEnv": "DEEPSEEK_API_KEY"
+    },
+    "kimiCode": {
+      "runtime": "DirectAPI",
+      "credentialEnv": "KIMI_API_KEY"
+    },
+    "kimiPlatform": {
+      "runtime": "DirectAPI",
+      "credentialEnv": "MOONSHOT_API_KEY"
+    },
+    "openai": {
+      "runtime": "DirectAPI",
+      "credentialEnv": "OPENAI_API_KEY"
+    },
+    "gigachat": {
+      "runtime": "DirectAPI",
+      "credentialEnv": "GIGACHAT_AUTH_KEY"
+    }
+  },
+  "benchmark": {
+    "offlineOnly": true,
+    "taskSet": "T2/T4/T5",
+    "maxAssignments": 0
+  },
+  "projects": [],
+  "multiMission": {
+    "GlobalMaxWorkers": 4,
+    "GlobalMaxConcurrentMissions": 2,
+    "MissionMaxWorkers": 2
+  },
+  "mission": {
+    "taskTimeoutMs": 120000,
+    "maxAttempts": 2,
+    "maxDepth": 3,
+    "maxTasks": 32,
+    "autoMerge": false
+  },
+  "council": {
+    "enabled": false,
+    "participants": [],
+    "maxRounds": 3,
+    "approvalPolicy": "per-question",
+    "spendLimit": null,
+    "artifacts": "../runtime/councils",
+    "candidateProfileIDs": []
+  },
+  "cli": {
+    "enabled": true,
+    "outputFormat": "human",
+    "projectScope": "registered"
+  },
+  "mcp": {
+    "enabled": false,
+    "transport": "stdio",
+    "projectScope": "registered",
+    "instanceIdentity": "local"
+  },
+  "controller": {
+    "enabled": false,
+    "instanceIdentity": "local",
+    "metadata": "../runtime/controller.json",
+    "maxWorkerRuns": null,
+    "maxDirectApiRequests": null
+  }
+}

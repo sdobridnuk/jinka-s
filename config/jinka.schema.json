@@ -1,0 +1,692 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Jinka unified configuration v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "runtime",
+    "agent",
+    "profiles",
+    "workers",
+    "supervisor",
+    "providers",
+    "limits",
+    "benchmark",
+    "fallback",
+    "weights",
+    "tiers",
+    "projects",
+    "multiMission",
+    "mission",
+    "council",
+    "cli",
+    "mcp",
+    "controller"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "InterfaceLanguage": { "const": "en-US" },
+    "DocumentationLanguages": { "const": ["EN", "RU", "CN"] },
+    "DocumentationRoot": { "const": "docs" },
+    "projectOnboarding": {
+      "type": "object",
+      "required": ["enabled", "detectGitRoot", "offerRegistration", "defaultPrompt", "autoPopulatePrompt", "autoExecute", "contextLanguages"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "detectGitRoot": { "type": "boolean" },
+        "offerRegistration": { "type": "boolean" },
+        "defaultPrompt": { "const": "EN_PROJECT_AUDIT" },
+        "autoPopulatePrompt": { "type": "boolean" },
+        "autoExecute": { "const": false },
+        "contextLanguages": { "const": ["EN", "RU", "CN"] }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "wishes",
+        "archive",
+        "logs",
+        "memory",
+        "temp",
+        "protocol",
+        "pid",
+        "stop",
+        "threads",
+        "intervalMs",
+        "pauseMs",
+        "slackSeconds",
+        "throttlePercent",
+        "tui",
+        "missions",
+        "worktrees",
+        "projectData"
+      ],
+      "properties": {
+        "timeZone": { "type": "string", "minLength": 1, "description": "IANA time zone for ACTIVITY. Defaults to the system time zone." },
+        "wishes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archive": {
+          "type": "string",
+          "minLength": 1
+        },
+        "logs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "memory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temp": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "intervalMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pauseMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "slackSeconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "throttlePercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "tui": {
+          "type": "boolean"
+        },
+        "missions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "worktrees": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectData": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "profileID",
+        "engine",
+        "executable",
+        "role"
+      ],
+      "properties": {
+        "processContainment": { "enum": ["job-object", "process-group", "cgroup-v2", "none"] },
+        "profileID": {
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "codex",
+            "api",
+            "claude"
+          ]
+        },
+        "executable": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "worker",
+            "supervisor"
+          ]
+        }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "ProfileID",
+          "Provider",
+          "Runtime",
+          "ModelID",
+          "ReasoningMode",
+          "Tier",
+          "BenchmarkStatus",
+          "AuthStatus",
+          "Availability"
+        ],
+        "properties": {
+          "ProfileID": {
+            "type": "string",
+            "minLength": 1
+          },
+          "Provider": {
+            "type": "string"
+          },
+          "Runtime": {
+            "type": "string"
+          },
+          "ModelID": {
+            "type": "string"
+          },
+          "ReasoningMode": {
+            "type": "string"
+          },
+          "Tier": {
+            "enum": [
+              "UNRATED",
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          "BenchmarkStatus": {
+            "enum": [
+              "UNBENCHMARKED",
+              "PROVISIONAL",
+              "VERIFIED"
+            ]
+          },
+          "AuthStatus": {
+            "enum": [
+              "CONFIRMED",
+              "UNVERIFIED",
+              "BLOCKED"
+            ]
+          },
+          "Availability": {
+            "enum": [
+              "AVAILABLE",
+              "UNKNOWN",
+              "UNAVAILABLE"
+            ]
+          },
+          "Enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "workers": {
+      "type": "object",
+      "required": [
+        "defaultTier",
+        "escalation",
+        "profileIDs",
+        "allowL3"
+      ],
+      "properties": {
+        "defaultTier": {
+          "enum": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "escalation": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "L1",
+              "L2",
+              "L3"
+            ]
+          }
+        },
+        "profileIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "poolConfigured": { "type": "boolean" },
+        "allowL3": {
+          "type": "boolean"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "object",
+      "required": [
+        "tier",
+        "enabled",
+        "profileID"
+      ],
+      "properties": {
+        "tier": {
+          "enum": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "profileID": {
+          "type": "string"
+        },
+        "profileIDs": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+      }
+    },
+    "providers": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "maxCompletedJobs",
+        "maxToolTurns"
+      ],
+      "properties": {
+        "maxCompletedJobs": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "maxToolTurns": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "offlineOnly",
+        "taskSet",
+        "maxAssignments"
+      ],
+      "properties": {
+        "offlineOnly": {
+          "type": "boolean"
+        },
+        "taskSet": {
+          "type": "string"
+        },
+        "maxAssignments": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "const": false
+        }
+      }
+    },
+    "weights": {
+      "type": "object"
+    },
+    "tiers": {
+      "type": "object"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ProjectID",
+          "DisplayName",
+          "RootDirectory",
+          "GitRepository",
+          "DefaultBranch",
+          "Enabled",
+          "MaxConcurrentMissions",
+          "MaxWorkers",
+          "DefaultWorkerProfile",
+          "SupervisorProfile",
+          "AllowedWorkDirectories",
+          "IntegrationPolicy"
+        ],
+        "properties": {
+          "ProjectID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "DisplayName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "RootDirectory": {
+            "type": "string",
+            "minLength": 1
+          },
+          "GitRepository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "PublicationRepository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "DefaultBranch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "Enabled": {
+            "type": "boolean"
+          },
+          "MaxConcurrentMissions": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ResourceLimits": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "MissionMaxWallTimeMinutes": {"type":"integer","minimum":1,"maximum":1440},
+              "WorkerLaunchLimit": {"type":"integer","minimum":1,"maximum":10000},
+              "MaxConcurrentWorkers": {"type":"integer","minimum":1,"maximum":16},
+              "RetryLimit": {"type":"integer","minimum":0,"maximum":99},
+              "TaskTimeoutMs": {"type":"integer","minimum":1,"maximum":86400000}
+            }
+          },
+          "MaxWorkers": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "DefaultWorkerProfile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "SupervisorProfile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "AllowedWorkDirectories": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "IntegrationPolicy": {
+            "enum": [
+              "manual",
+              "verified-auto",
+              "ONE_TIME_CANDIDATE"
+            ]
+          }
+        }
+      }
+    },
+    "multiMission": {
+      "type": "object",
+      "required": [
+        "GlobalMaxWorkers",
+        "GlobalMaxConcurrentMissions",
+        "MissionMaxWorkers"
+      ],
+      "properties": {
+        "GlobalMaxWorkers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "GlobalMaxConcurrentMissions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ModelWorkerSlots": {
+          "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "WorkerResources": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "CPUsPerWorker": { "type": "integer", "minimum": 1 },
+            "MemoryMiBPerWorker": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "MissionMaxWorkers": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "council": {
+      "type": "object",
+      "required": ["enabled", "participants", "maxRounds", "approvalPolicy", "spendLimit", "artifacts"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "participants": { "type": "array" },
+        "candidateProfileIDs": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "maxRounds": { "const": 3 },
+        "approvalPolicy": { "const": "per-question" },
+        "spendLimit": { "type": ["number", "null"], "minimum": 0 },
+        "artifacts": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cli": {
+      "type": "object",
+      "required": ["enabled", "outputFormat", "projectScope"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "outputFormat": { "enum": ["human", "json"] },
+        "projectScope": { "const": "registered" }
+      }
+    },
+    "controller": {
+      "type": "object",
+      "required": ["enabled", "instanceIdentity", "metadata", "maxWorkerRuns", "maxDirectApiRequests"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "instanceIdentity": { "type": "string", "minLength": 1 },
+        "metadata": { "type": "string", "minLength": 1 },
+        "authorityPath": { "type": "string", "minLength": 1 },
+        "CandidateGrant": {
+          "type": "object", "additionalProperties": false,
+          "required": ["MissionID", "ProjectID", "CandidateBranch", "BaseSHA", "PromptSHA256"],
+          "properties": {
+            "MissionID": { "enum": ["S01_LIVE_V2", "S01_LIVE_V2_ATTEMPT_2", "S01_LIVE_V2_ATTEMPT_3", "S01_LIVE_V2_ATTEMPT_4", "S01_LIVE_V2_ATTEMPT_5", "S01_LIVE_V2_ATTEMPT_6", "S01_LIVE_V2_ATTEMPT_7"] },
+            "ProjectID": { "const": "community-lab-s01-live" },
+            "CandidateBranch": { "const": "candidate/s01-live-v2" },
+            "BaseSHA": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+            "PromptSHA256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "CouncilID": { "type": "string", "pattern": "^council-[a-f0-9-]{36}$" },
+            "RecoveredPlanSHA256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "ExecutionPlanSHA256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "OwnerDecisionSHA256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          }
+        },
+        "agentCommands": { "type": "boolean" },
+        "maxWorkerRuns": { "type": ["integer", "null"], "minimum": 0 },
+        "maxDirectApiRequests": { "type": ["integer", "null"], "minimum": 0 },
+        "defaultBudgetControlMode": { "enum": ["INTERNAL","EXTERNAL"] },
+        "quotaControl": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "supervisor": { "enum": ["EXTERNAL", "INTERNAL"] },
+            "workers": { "enum": ["EXTERNAL", "INTERNAL"] }
+          }
+        },
+        "budgetLedger": {
+          "type": "object",
+          "required": ["path", "maxRequests", "maxInputTokens", "maxOutputTokens", "maxOutputTokensPerRequest", "inputTokensPerByteCeiling"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1 },
+            "BudgetID": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "AdditionalSubscriptionRunMissionID": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "PolicyVersion": { "type": "integer", "minimum": 1 },
+            "maxRequests": { "type": "integer", "minimum": 0 },
+            "maxInputTokens": { "type": "integer", "minimum": 0 },
+            "maxOutputTokens": { "type": "integer", "minimum": 0 },
+            "maxOutputTokensPerRequest": { "type": "integer", "minimum": 1 },
+            "inputTokensPerByteCeiling": { "type": "number", "minimum": 1 },
+            "maxCostUsd": { "type": "number", "minimum": 0 },
+            "maxWorkerRuns": { "type": ["integer", "null"], "minimum": 0 },
+            "Currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "EstimatorVersion": { "type": "string", "minLength": 1 },
+            "Missions": {
+              "type": "object",
+              "additionalProperties": { "type": "object", "properties": {
+                "maxRequests": { "type": ["integer", "null"], "minimum": 0 },
+                "maxInputTokens": { "type": ["integer", "null"], "minimum": 0 },
+                "maxOutputTokens": { "type": ["integer", "null"], "minimum": 0 },
+                "maxCostUsd": { "type": ["number", "null"], "minimum": 0 }
+              }, "additionalProperties": false }
+            },
+            "Providers": {
+              "type": "object",
+              "additionalProperties": { "type": "object", "properties": {
+                "maxRequests": { "type": ["integer", "null"], "minimum": 0 },
+                "maxInputTokens": { "type": ["integer", "null"], "minimum": 0 },
+                "maxOutputTokens": { "type": ["integer", "null"], "minimum": 0 },
+                "maxCostUsd": { "type": ["number", "null"], "minimum": 0 }
+              }, "additionalProperties": false }
+            },
+            "OwnerUnlimitedModels": {
+              "type": "array", "uniqueItems": true,
+              "items": { "enum": ["deepseek/deepseek-v4-pro", "openai/gpt-6.2-sol/medium"] }
+            },
+            "ProviderConcurrency": {
+              "type":"object", "additionalProperties":{"type":"integer","minimum":0}
+            },
+            "ProviderRoutes": {
+              "type": "object",
+              "propertyNames": {"pattern":"^[a-zA-Z0-9_-]{1,160}$"},
+              "additionalProperties": {"type":"array","minItems":1,"items":{"type":"object",
+                "additionalProperties":false,"required":["Route","Provider","ModelID","ProfileID"],
+                "properties":{"Route":{"enum":["METERED_API_ROUTE","SUBSCRIPTION_ROUTE"]},
+                  "Provider":{"type":"string"},"ModelID":{"type":"string"},"ProfileID":{"type":"string"}}}}
+            },
+            "DeepSeekApproval": {
+              "type": "object", "additionalProperties": false,
+              "required": ["Profiles", "MaxDurationSeconds", "MaxRequestTimeoutSeconds", "AllowTimeOnly"],
+              "properties": {
+                "Profiles": { "type": "object", "minProperties": 1, "additionalProperties": { "type": "string", "minLength": 1 } },
+                "MaxDurationSeconds": { "type": "integer", "minimum": 1, "maximum": 86400 },
+                "MaxRequestTimeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 900 },
+                "AllowTimeOnly": { "type": "boolean" }
+              }
+            },
+            "SubscriptionProfileIDs": { "type": "array", "minItems": 1, "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 } },
+            "Tariffs": { "type": "object" }
+          },
+          "additionalProperties": false
+        },
+        "deepseekBudget": {
+          "type": "object",
+          "required": ["maxSpendRub", "maxRequests", "maxInputBytes", "maxOutputTokens", "inputTokensPerByteCeiling", "peakInputUsdPerMillion", "peakOutputUsdPerMillion", "rubPerUsdCeiling"],
+          "properties": {
+            "maxSpendRub": { "type": "number", "exclusiveMinimum": 0 },
+            "maxRequests": { "type": "integer", "minimum": 1 },
+            "maxInputBytes": { "type": "integer", "minimum": 1 },
+            "maxOutputTokens": { "type": "integer", "minimum": 1 },
+            "inputTokensPerByteCeiling": { "type": "number", "minimum": 1 },
+            "peakInputUsdPerMillion": { "type": "number", "exclusiveMinimum": 0 },
+            "peakOutputUsdPerMillion": { "type": "number", "exclusiveMinimum": 0 },
+            "rubPerUsdCeiling": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "mcp": {
+      "type": "object",
+      "required": ["enabled", "transport", "projectScope", "instanceIdentity"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "transport": { "const": "stdio" },
+        "projectScope": { "const": "registered" },
+        "instanceIdentity": { "type": "string", "minLength": 1 }
+      }
+    },
+    "mission": {
+      "type": "object",
+      "required": [
+        "taskTimeoutMs",
+        "maxAttempts",
+        "maxDepth",
+        "maxTasks",
+        "autoMerge"
+      ],
+      "properties": {
+        "taskTimeoutMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workerHealth": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sampleMs": { "type": "integer", "minimum": 25, "maximum": 60000 },
+            "agentSilenceMs": { "type": "integer", "minimum": 25 },
+            "testSilenceMs": { "type": "integer", "minimum": 25 }
+          }
+        },
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxTasks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "autoMerge": {
+          "type": "boolean"
+        }
+      }
+    },
+    "commitments": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "billing": { "enum": ["LOCAL", "SUBSCRIPTION", "PAID"] },
+        "budgetReservationID": { "type": ["string", "null"], "minLength": 1 },
+        "reviewer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "AgentID": { "type": "string", "minLength": 1 },
+            "Role": { "enum": ["REVIEWER", "SUPERVISOR", "OWNER"] }
+          },
+          "required": ["AgentID", "Role"]
+        }
+      },
+      "required": ["enabled"]
+    }
+  }
+}

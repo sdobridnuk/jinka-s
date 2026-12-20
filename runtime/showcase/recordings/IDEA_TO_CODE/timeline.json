@@ -1,0 +1,1946 @@
+{
+  "Version": 1,
+  "ScenarioID": "IDEA_TO_CODE",
+  "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+  "ProjectID": "lab-s01-569bc05a-067e-4849-8d08-029c94f463f3",
+  "Provenance": {
+    "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+    "MissionSnapshotSHA256": "92291238e0c1a8a7c047cc33dd1b903243fdd834d1dbfd27180e3082f064e248",
+    "EventJournalSHA256": "8a1e1f00e235c2e2f8519d91b51d5683e24abe4c0cbeb5224bb372add353f4f2",
+    "OutputJournalSHA256": "31bf0ce41dff359d942bc0c4f56d1c2e523ac09abffe3fe034f32a08701fddf2",
+    "SupervisorJournalSHA256": "bcfd9089bf4c731c30996faab9297b6d99c7d858e2adb310d0de75fda3dacb20"
+  },
+  "Result": {
+    "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+    "ProjectID": "lab-s01-569bc05a-067e-4849-8d08-029c94f463f3",
+    "Status": "SUCCESS",
+    "OriginalPromptSHA256": "afc33b7236e45067ca1d43c0d6cfd073a59f4037d4fbf6ce458d004d8ee213b3",
+    "StartedAt": "2026-11-21T10:53:50.635Z",
+    "FinishedAt": "2026-11-21T10:54:32.567Z",
+    "Supervisor": [
+      {
+        "Phase": "DECOMPOSITION",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-e589c63c-31e0-4393-9138-ce56f2f1a0f8",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      },
+      {
+        "Phase": "FINAL_REVIEW",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-206d8ef8-9f8b-4c50-ad4b-eb2e7ffff443",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    ],
+    "Tasks": [
+      {
+        "TaskID": "api",
+        "Kind": "coding",
+        "Status": "SUCCESS",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": "worker-0",
+        "Attempt": 1,
+        "EvidenceSHA256": "cf533acdee1bdc763124cebf79af4c22e742df59a14cd544b700ba6e9103e697",
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Provider": "local",
+        "RequestedModel": "deterministic-fixture",
+        "Title": "Implement HTTP API",
+        "Dependencies": [],
+        "StartedAt": "2026-11-21T10:53:50.663Z",
+        "FinishedAt": "2026-11-21T10:54:25.523Z",
+        "Artifacts": [
+          "api.mjs"
+        ],
+        "FailureReason": null
+      },
+      {
+        "TaskID": "validation",
+        "Kind": "coding",
+        "Status": "SUCCESS",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": "worker-1",
+        "Attempt": 1,
+        "EvidenceSHA256": "0179b17a9ebaa8818e11f0744e163b720e461f28657a5641dbf4f7fe95be72f2",
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Provider": "local",
+        "RequestedModel": "deterministic-fixture",
+        "Title": "Validate task titles",
+        "Dependencies": [],
+        "StartedAt": "2026-11-21T10:53:50.688Z",
+        "FinishedAt": "2026-11-21T10:54:22.488Z",
+        "Artifacts": [
+          "validation.mjs"
+        ],
+        "FailureReason": null
+      },
+      {
+        "TaskID": "tests",
+        "Kind": "coding",
+        "Status": "SUCCESS",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": "worker-2",
+        "Attempt": 1,
+        "EvidenceSHA256": "1bbdc15e4123dfb558c38555c8b552dc54b464c252b2e37aeccd3609e9b5358c",
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Provider": "local",
+        "RequestedModel": "deterministic-fixture",
+        "Title": "Write HTTP integration tests",
+        "Dependencies": [],
+        "StartedAt": "2026-11-21T10:53:50.709Z",
+        "FinishedAt": "2026-11-21T10:54:27.867Z",
+        "Artifacts": [
+          "api.test.mjs"
+        ],
+        "FailureReason": null
+      },
+      {
+        "TaskID": "docs",
+        "Kind": "coding",
+        "Status": "SUCCESS",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": "worker-3",
+        "Attempt": 1,
+        "EvidenceSHA256": "5f2f4bb1d9ccf16622700ce83fc13a3edc8e06c24f5a74c4c6f3e7dae0ef0d1d",
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Provider": "local",
+        "RequestedModel": "deterministic-fixture",
+        "Title": "Document the API",
+        "Dependencies": [],
+        "StartedAt": "2026-11-21T10:53:50.713Z",
+        "FinishedAt": "2026-11-21T10:54:27.554Z",
+        "Artifacts": [
+          "README.md"
+        ],
+        "FailureReason": null
+      },
+      {
+        "TaskID": "integration",
+        "Kind": "integration",
+        "Status": "SUCCESS",
+        "ExecutionID": null,
+        "WorkerID": null,
+        "Attempt": 1,
+        "EvidenceSHA256": null,
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": null,
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": null,
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": null,
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Title": "Integrate worker branches",
+        "Dependencies": [
+          "api",
+          "validation",
+          "tests",
+          "docs"
+        ],
+        "StartedAt": "2026-11-21T10:54:28.819Z",
+        "FinishedAt": "2026-11-21T10:54:31.892Z",
+        "Artifacts": [
+          "integration"
+        ],
+        "FailureReason": null,
+        "BaseAdvanced": true
+      }
+    ]
+  },
+  "Timeline": [
+    {
+      "At": "2026-11-21T10:53:50.591Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "DECOMPOSITION",
+        "Status": "RUNNING",
+        "ExecutionID": "supervisor-e589c63c-31e0-4393-9138-ce56f2f1a0f8",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:50.601Z",
+      "Type": "MISSION_CREATED"
+    },
+    {
+      "At": "2026-11-21T10:53:50.605Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "DECOMPOSITION",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-e589c63c-31e0-4393-9138-ce56f2f1a0f8",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:50.635Z",
+      "Type": "MISSION_STATUS",
+      "Status": "RUNNING"
+    },
+    {
+      "At": "2026-11-21T10:53:50.650Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "api"
+    },
+    {
+      "At": "2026-11-21T10:53:50.654Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "validation"
+    },
+    {
+      "At": "2026-11-21T10:53:50.657Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "tests"
+    },
+    {
+      "At": "2026-11-21T10:53:50.660Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "docs"
+    },
+    {
+      "At": "2026-11-21T10:53:50.663Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "api"
+    },
+    {
+      "At": "2026-11-21T10:53:50.687Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:50.687Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 1,
+        "EventType": "WORKER_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:50.688Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "validation"
+    },
+    {
+      "At": "2026-11-21T10:53:50.709Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "tests"
+    },
+    {
+      "At": "2026-11-21T10:53:50.709Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:50.709Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 2,
+        "EventType": "WORKER_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:50.712Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:50.712Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 3,
+        "EventType": "WORKER_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:50.713Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "docs"
+    },
+    {
+      "At": "2026-11-21T10:53:50.717Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:50.717Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 4,
+        "EventType": "WORKER_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:52.134Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:52.134Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 5,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:52.502Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:52.502Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 6,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:52.668Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:52.668Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 7,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:52.812Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:52.812Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 8,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:53.576Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:53.576Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 9,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:53.580Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:53.580Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 10,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:53.864Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:53.864Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 11,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:54.237Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:54.237Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 12,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:54.668Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:54.668Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 13,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:55.151Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:55.151Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 14,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:56.107Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:56.107Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 15,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:56.444Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:56.444Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 16,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:56.682Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:56.682Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 17,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:57.148Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:57.148Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 18,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:58.109Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:58.109Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 19,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:58.113Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:58.113Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 20,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:58.682Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:58.682Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 21,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:53:59.149Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:53:59.149Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 22,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:00.225Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:00.225Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 23,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:00.230Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:00.230Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 24,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:00.697Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:00.697Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 25,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:01.348Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:01.348Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 26,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:02.333Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:02.333Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 27,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:02.337Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:02.337Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 28,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:02.699Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:02.699Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 29,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:03.036Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:03.036Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 30,
+        "EventType": "FILE_CHANGED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:03.047Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:03.047Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 31,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:03.458Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:03.458Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 32,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:04.426Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:04.426Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 33,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:04.433Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:04.433Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 34,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:04.436Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:04.436Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 35,
+        "EventType": "PROCESS_EXITED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:04.437Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:04.437Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 36,
+        "EventType": "FINAL_RESPONSE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:04.449Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:04.449Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 37,
+        "EventType": "STRUCTURED_OUTPUT_VALIDATED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:04.782Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:04.782Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 38,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:05.124Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:05.124Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 39,
+        "EventType": "TEST_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:05.410Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:05.410Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 40,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:06.538Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:06.538Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 41,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:06.933Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:06.933Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 42,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:07.256Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:07.256Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 43,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:07.260Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:07.260Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 44,
+        "EventType": "TEST_COMPLETED",
+        "ExitCode": 0,
+        "Test": "check-validation"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:07.277Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:07.277Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 45,
+        "EventType": "FILE_CHANGED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:07.620Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:07.620Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 46,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.126Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.126Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 47,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.515Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.515Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 48,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.519Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.519Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 49,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.520Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.520Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 50,
+        "EventType": "TEST_DEBT_OBSERVED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.550Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.550Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 51,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.559Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.559Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 52,
+        "EventType": "PROCESS_EXITED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.561Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.561Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 53,
+        "EventType": "FINAL_RESPONSE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.562Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.562Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 54,
+        "EventType": "STRUCTURED_OUTPUT_VALIDATED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:09.950Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:09.950Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 55,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:10.988Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:10.988Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 56,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:10.992Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:10.992Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 57,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:11.004Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:11.004Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 58,
+        "EventType": "TEST_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:11.006Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:11.006Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 59,
+        "EventType": "WORKTREE_SNAPSHOT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:11.040Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "validation"
+    },
+    {
+      "At": "2026-11-21T10:54:11.123Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:11.123Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 60,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:12.007Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:12.007Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 61,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:13.011Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:13.011Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 62,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:13.024Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:13.024Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 63,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:13.025Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:13.025Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 64,
+        "EventType": "FILE_CHANGED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:13.027Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:13.027Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 65,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:13.351Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:13.351Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 66,
+        "EventType": "TEST_COMPLETED",
+        "ExitCode": 0,
+        "Test": "check-api"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:13.722Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:13.722Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 67,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:14.050Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:14.050Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 68,
+        "EventType": "PROCESS_EXITED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:15.088Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:15.088Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 69,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:15.090Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:15.090Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 70,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:15.091Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:15.091Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 71,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:15.092Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:15.092Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 72,
+        "EventType": "TEST_DEBT_OBSERVED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:15.116Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:15.116Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 73,
+        "EventType": "FINAL_RESPONSE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:15.138Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:15.138Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 74,
+        "EventType": "FILE_CHANGED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:15.499Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:15.499Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 75,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:16.132Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:16.132Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 76,
+        "EventType": "STRUCTURED_OUTPUT_VALIDATED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.476Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.476Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 77,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.828Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.828Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 78,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.846Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.846Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 79,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.847Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.847Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 80,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.848Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.848Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 81,
+        "EventType": "WORKTREE_SNAPSHOT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.849Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.849Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 82,
+        "EventType": "TEST_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.851Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "api"
+    },
+    {
+      "At": "2026-11-21T10:54:17.851Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.851Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 83,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.881Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.881Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 84,
+        "EventType": "PROCESS_EXITED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.883Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.883Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 85,
+        "EventType": "FINAL_RESPONSE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:17.907Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:17.907Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 86,
+        "EventType": "STRUCTURED_OUTPUT_VALIDATED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:18.346Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:18.346Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 87,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:19.473Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:19.473Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 88,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:19.795Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:19.795Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 89,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:19.811Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:19.811Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 90,
+        "EventType": "TEST_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:19.812Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:19.812Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 91,
+        "EventType": "TEST_COMPLETED",
+        "ExitCode": 0,
+        "Test": "check-docs"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:19.872Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:19.872Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 92,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:20.319Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:20.319Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 93,
+        "EventType": "TEST_DEBT_OBSERVED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:21.302Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:21.302Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 94,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:21.681Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:21.681Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 95,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:22.038Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:22.038Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 96,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:22.048Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:22.048Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 97,
+        "EventType": "TEST_COMPLETED",
+        "ExitCode": 0,
+        "Test": "check-tests"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:22.075Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:22.075Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 98,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:22.454Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:22.454Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 99,
+        "EventType": "WORKTREE_SNAPSHOT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:22.488Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "validation"
+    },
+    {
+      "At": "2026-11-21T10:54:23.462Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:23.462Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 100,
+        "EventType": "TEST_DEBT_OBSERVED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:23.513Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:23.513Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": "be7f6eb1-5ae7-45fe-92a7-cb63dcd607c7",
+        "WorkerID": 1,
+        "Sequence": 101,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:23.945Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:23.945Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 102,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:23.946Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "docs"
+    },
+    {
+      "At": "2026-11-21T10:54:24.304Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:24.304Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 103,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:24.324Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:24.324Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "validation",
+        "ExecutionID": null,
+        "WorkerID": 1,
+        "Sequence": 104,
+        "EventType": "WORKER_FINISHED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:24.325Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:24.325Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": "e075c455-b372-452d-89d9-1f773a853c97",
+        "WorkerID": 0,
+        "Sequence": 105,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:24.326Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:24.326Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 106,
+        "EventType": "WORKTREE_SNAPSHOT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:24.329Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "tests"
+    },
+    {
+      "At": "2026-11-21T10:54:24.552Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:24.552Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 107,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:25.201Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:25.201Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 108,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:25.523Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "api"
+    },
+    {
+      "At": "2026-11-21T10:54:25.526Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:25.526Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "api",
+        "ExecutionID": null,
+        "WorkerID": 0,
+        "Sequence": 109,
+        "EventType": "WORKER_FINISHED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:26.608Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:26.608Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": "458245c8-2e0a-4e74-a5d0-001248d27ac2",
+        "WorkerID": 2,
+        "Sequence": 110,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:27.277Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:27.277Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": "ff3dc147-ae63-4246-9357-a116578f4a65",
+        "WorkerID": 3,
+        "Sequence": 111,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:27.554Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "docs"
+    },
+    {
+      "At": "2026-11-21T10:54:27.560Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:27.560Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "docs",
+        "ExecutionID": null,
+        "WorkerID": 3,
+        "Sequence": 112,
+        "EventType": "WORKER_FINISHED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:27.867Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "tests"
+    },
+    {
+      "At": "2026-11-21T10:54:27.872Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:54:27.872Z",
+        "MissionID": "mission-c85163b9-6088-43dd-a553-38e691b8f4ec",
+        "TaskID": "tests",
+        "ExecutionID": null,
+        "WorkerID": 2,
+        "Sequence": 113,
+        "EventType": "WORKER_FINISHED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:28.542Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:54:28.819Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:54:30.794Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:54:30.798Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "INTEGRATION",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:54:31.892Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:54:32.238Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "FINAL_REVIEW",
+        "Status": "RUNNING",
+        "ExecutionID": "supervisor-206d8ef8-9f8b-4c50-ad4b-eb2e7ffff443",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:32.563Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "FINAL_REVIEW",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-206d8ef8-9f8b-4c50-ad4b-eb2e7ffff443",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:54:32.567Z",
+      "Type": "MISSION_STATUS",
+      "Status": "SUCCESS"
+    }
+  ]
+}

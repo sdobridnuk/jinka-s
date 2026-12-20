@@ -1,0 +1,21 @@
+{
+  "extends": "./jinka.json",
+  "InterfaceLanguage": "en-US",
+  "DocumentationLanguages": ["EN", "RU", "CN"],
+  "DocumentationRoot": "docs",
+  "projectOnboarding": {
+    "enabled": true,
+    "detectGitRoot": true,
+    "offerRegistration": true,
+    "defaultPrompt": "EN_PROJECT_AUDIT",
+    "autoPopulatePrompt": true,
+    "autoExecute": false,
+    "contextLanguages": ["EN", "RU", "CN"]
+  },
+  "agent": {
+    "profileID": "CODEX_GPT6_SOL_MEDIUM"
+  },
+  "runtime": {
+    "threads": 2
+  }
+}

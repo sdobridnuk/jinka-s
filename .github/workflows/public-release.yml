@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: MIT
+name: Publish approved Jinka S artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Immutable release version without the v prefix
+        required: true
+        type: string
+      qualification_run:
+        description: Successful public CI run ID for this exact tag
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: jinka-s-public-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'sdobridnuk/jinka-s' && github.ref_protected && github.ref == format('refs/tags/v{0}', inputs.version)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: jinka-s-public-release
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+    env:
+      RELEASE_VERSION: ${{ inputs.version }}
+      RELEASE_TAG: v${{ inputs.version }}
+      QUALIFICATION_RUN: ${{ inputs.qualification_run }}
+      APPROVED_RUN: ${{ vars.JINKA_S_APPROVED_QUALIFICATION_RUN }}
+      APPROVED_SOURCE: ${{ vars.JINKA_S_APPROVED_SOURCE_MANIFEST }}
+      APPROVED_RELEASE: ${{ vars.JINKA_S_APPROVED_RELEASE_MANIFEST }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check public repository and approved qualification identity
+        run: |
+          test "$QUALIFICATION_RUN" = "$APPROVED_RUN"
+          [[ "$QUALIFICATION_RUN" =~ ^[0-9]+$ ]]
+          [[ "$APPROVED_SOURCE" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$APPROVED_RELEASE" =~ ^[a-f0-9]{64}$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = public
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$QUALIFICATION_RUN" |
+            jq -e --arg sha "$GITHUB_SHA" --arg tag "$RELEASE_TAG" \
+              '.conclusion == "success" and .head_sha == $sha and .head_branch == $tag and
+               (.path | split("@")[0]) == ".github/workflows/public-ci.yml"'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.qualification_run }}
+          name: jinka-s-qualified
+          path: release
+      - name: Verify the approved source and artifact manifests
+        run: |
+          node scripts/distribution/public-release.mjs verify --directory release \
+            --version "$RELEASE_VERSION" --tag "$RELEASE_TAG" --public-commit "$GITHUB_SHA" \
+            --source-manifest jinka-source.json --approved-source "$APPROVED_SOURCE" --approved-release "$APPROVED_RELEASE"
+      - name: Stage immutable GitHub Release assets
+        run: |
+          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --draft --title "Jinka S $RELEASE_VERSION" --notes "Verified release artifacts and manifest."
+          fi
+          existing="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets,isDraft)"
+          mkdir -p "$RUNNER_TEMP/readback"
+          for file in release/*; do
+            name="$(basename "$file")"
+            if jq -e --arg name "$name" '.assets | any(.name == $name)' <<<"$existing" >/dev/null; then
+              gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern "$name" \
+                --dir "$RUNNER_TEMP/readback"
+              cmp "$file" "$RUNNER_TEMP/readback/$name"
+            else
+              jq -e .isDraft <<<"$existing" >/dev/null
+              gh release upload "$RELEASE_TAG" "$file" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+          find release -maxdepth 1 -type f -printf '%f\n' | sort > "$RUNNER_TEMP/approved-assets.txt"
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' |
+            sort > "$RUNNER_TEMP/release-assets.txt"
+          cmp "$RUNNER_TEMP/approved-assets.txt" "$RUNNER_TEMP/release-assets.txt"
+      - name: Publish identical npm bytes and complete the GitHub Release
+        run: |
+          node scripts/distribution/public-release.mjs publish --directory release \
+            --version "$RELEASE_VERSION" --tag "$RELEASE_TAG" --public-commit "$GITHUB_SHA" \
+            --source-manifest jinka-source.json --approved-source "$APPROVED_SOURCE" --approved-release "$APPROVED_RELEASE"
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false

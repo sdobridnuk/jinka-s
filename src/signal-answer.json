@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "summary": { "type": "string" },
+    "link": { "type": "string" },
+    "acknowledgedSignals": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["summary", "link", "acknowledgedSignals"]
+}

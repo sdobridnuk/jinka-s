@@ -1,0 +1,1 @@
+Build a small local Tasks REST API. Support GET /health, GET /tasks and POST /tasks. Validate that a task title is a nonempty string. Add built-in Node tests for valid and invalid requests, and a README with the contract. Use no external services.

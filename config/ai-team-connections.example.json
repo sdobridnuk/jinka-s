@@ -1,0 +1,63 @@
+{
+  "Schema": 1,
+  "Profiles": [
+    {
+      "Profile": {
+        "ProfileID": "synthetic-direct",
+        "Revision": 1,
+        "DisplayName": "Synthetic direct example",
+        "CLIKind": "CODEX_CLI",
+        "CLIVersion": "0.178.0",
+        "AdapterRevision": 1,
+        "Mode": "DIRECT",
+        "Protocol": "OPENAI_RESPONSES",
+        "AuthKind": "OFFICIAL_LOGIN",
+        "GrantPolicyRef": "policy:fixture",
+        "ModelID": "fixture-model",
+        "ModelRevision": "fixture-1",
+        "Roles": ["SUPERVISOR"],
+        "TaskGroups": ["planning"],
+        "Capabilities": ["read"],
+        "RiskClass": "LOW",
+        "Schedule": {
+          "TimeZone": "UTC",
+          "Windows": [{ "Days": ["Mon"], "Start": "09:00", "End": "17:00" }],
+          "EffectiveFrom": "2030-01-01T00:00:00Z",
+          "EffectiveUntil": "2031-01-01T00:00:00Z",
+          "MaxDurationMs": 60000,
+          "MaxConcurrency": 1
+        }
+      }
+    },
+    {
+      "Profile": {
+        "ProfileID": "synthetic-proxy",
+        "Revision": 1,
+        "DisplayName": "Synthetic proxy example",
+        "CLIKind": "OPENCODE",
+        "CLIVersion": "2.0.0",
+        "AdapterRevision": 1,
+        "Mode": "PROXY",
+        "Protocol": "OPENAI_CHAT_COMPLETIONS",
+        "AuthKind": "PROXY_API_KEY",
+        "EndpointRef": "endpoint:fixture",
+        "CredentialRef": "secret:fixture",
+        "GrantPolicyRef": "policy:fixture",
+        "ModelID": "fixture-model",
+        "ModelRevision": "fixture-1",
+        "Roles": ["WORKER"],
+        "TaskGroups": ["tests"],
+        "Capabilities": ["read"],
+        "RiskClass": "LOW",
+        "Schedule": {
+          "TimeZone": "UTC",
+          "Windows": [{ "Days": ["Mon"], "Start": "09:00", "End": "17:00" }],
+          "EffectiveFrom": "2030-01-01T00:00:00Z",
+          "EffectiveUntil": "2031-01-01T00:00:00Z",
+          "MaxDurationMs": 60000,
+          "MaxConcurrency": 1
+        }
+      }
+    }
+  ]
+}

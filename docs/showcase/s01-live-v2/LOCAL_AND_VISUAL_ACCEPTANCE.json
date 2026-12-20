@@ -1,0 +1,81 @@
+{
+  "LocalControllerAcceptance": {
+    "S01": {
+      "MissionID": "mission-9472e363-a1bc-4160-bc68-09ac1d24d572",
+      "ExpectedTerminalState": "SUCCESS",
+      "TaskStates": {
+        "api": "SUCCESS",
+        "validation": "SUCCESS",
+        "tests": "SUCCESS",
+        "docs": "SUCCESS",
+        "integration": "SUCCESS"
+      },
+      "MissionReceiptSHA256": "0d31cfd71ba817073810d3d9a5bb7262c61dcd7c07e82509bfc957c4358ce940"
+    },
+    "S02": {
+      "MissionID": "mission-e0b4c8fa-5277-4f53-abce-207aa4545b20",
+      "ExpectedTerminalState": "SUCCESS",
+      "TaskStates": {
+        "fix": "SUCCESS",
+        "proof": "SUCCESS",
+        "integration": "SUCCESS"
+      },
+      "MissionReceiptSHA256": "76010a6aa42f400079bf5bb97197ef754954c6a2a0943996e3bbc7d4118e4738"
+    },
+    "S03": {
+      "MissionID": "mission-2ea97c42-b0d6-4d3b-9b3d-bffadb3d4fd4",
+      "ExpectedTerminalState": "SUCCESS",
+      "TaskStates": {
+        "minutes": "SUCCESS",
+        "hours": "SUCCESS",
+        "days": "SUCCESS",
+        "weeks": "SUCCESS",
+        "integration": "SUCCESS"
+      },
+      "MissionReceiptSHA256": "b35923f6c3a4420023315976d79aad7962ad124ddbc346b4f0bb122e26361baa"
+    },
+    "S04": {
+      "MissionID": "mission-8e406470-f1fb-41c0-80ab-1c3a7f322292",
+      "ExpectedTerminalState": "FAILED",
+      "TaskStates": {
+        "fault": "FAILED",
+        "independent": "SUCCESS",
+        "integration": "BLOCKED"
+      },
+      "MissionReceiptSHA256": "4afbdfc4c474d813fa809f4f9db09032a3a94dc74f31863a9c8084165ebfdcf9"
+    },
+    "S05": {
+      "MissionID": "mission-66eb61c2-f81a-41e6-875f-4165438bb2f9",
+      "ExpectedTerminalState": "SUCCESS",
+      "TaskStates": {
+        "sanitize": "SUCCESS",
+        "review": "SUCCESS",
+        "integration": "SUCCESS"
+      },
+      "MissionReceiptSHA256": "9a9aa095d9da7ff9b5a613918ff56d9820d3cf68be8fa727e110185a69c62300"
+    }
+  },
+  "VisualAcceptance": {
+    "screenplay-120x35": {
+      "WindowScreenshotSHA256": "0fae67ee1aa312993aaf0868f39353b5ac2dcef008758f78082bde924b9a87b9",
+      "AcceptanceSHA256": "f78a32380b439720111f1ab5f0a335bf57ba97b39a92f333d41f0b8981c860d3"
+    },
+    "screenplay-160x45": {
+      "WindowScreenshotSHA256": "32601998230bc9ab9bdf7e938f1d71b7e671eb2cb3c8f8cacd453140913efc0a",
+      "AcceptanceSHA256": "1dec4be95f93c3e3480b081516936e50ffd41550c601e7bc154c84d8158d89a8"
+    },
+    "tui-120x35": {
+      "WindowScreenshotSHA256": "844ae709e712ff6b90982202a09dcb31798cfab84cdb10315b36538fe62e70f3",
+      "AcceptanceSHA256": "9b0ce76f4860d82d3fbdc451b30a77263d137e2d458de37d73bd50b61c3eb7f9"
+    },
+    "tui-160x45": {
+      "WindowScreenshotSHA256": "212b05ed6c9d886c5158d8748d8ed8599b8d0c92897e64d9ee2feaae162e60b7",
+      "AcceptanceSHA256": "869164e0b77ab8084811912724700a7f2f5e5bb9ae78621aac4247a3b8d7e10e"
+    }
+  },
+  "Notes": [
+    "Isolated deterministic LOCAL fixtures demonstrate CLI, Controller and verification. S04 correctly fences integration after a deliberate worker failure.",
+    "Native Windows Terminal checks rendered the archived Council evidence at both sizes with isolated decision callbacks.",
+    "The final LIVE API and MP4 are separately referenced in INTEGRATION_MANIFEST.json."
+  ]
+}

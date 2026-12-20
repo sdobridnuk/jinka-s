@@ -1,0 +1,47 @@
+{
+  "ScenarioID": "QUALITY_SECURITY_REVIEW",
+  "Alias": "S05",
+  "Version": 1,
+  "DisplayName": "A review with executable evidence",
+  "Audience": "Developers and technical community groups",
+  "Description": "Control characters are removed, ordinary text survives and the integrated tests pass.",
+  "MissionPrompt": "Review the local display sanitizer. Remove control characters from labels and prove benign text is preserved.",
+  "ProjectFixture": "QUALITY_SECURITY_REVIEW",
+  "ExecutionMode": [
+    "local",
+    "live",
+    "replay"
+  ],
+  "WorkerRequirements": 2,
+  "RuntimeRequirements": [
+    "Node 24",
+    "Git",
+    "shared Controller"
+  ],
+  "AuthorizationRequirements": {
+    "local": "LocalFixture only; zero direct API calls",
+    "live": "Controller-verified Supervisor and Workers; authorized billing",
+    "replay": "Read-only verified recording"
+  },
+  "ExpectedEvents": [
+    "WORKER_STARTED",
+    "TEST_COMPLETED",
+    "WORKER_FINISHED"
+  ],
+  "AcceptanceCriteria": [
+    "Control characters are removed, ordinary text survives and the integrated tests pass."
+  ],
+  "ScenePlan": [
+    "INTRO",
+    "MISSION_SUBMITTED",
+    "PLANNING",
+    "WORKERS_RUNNING",
+    "TESTING",
+    "INTEGRATION",
+    "RESULT",
+    "ERROR_OR_RECOVERY"
+  ],
+  "FallbackRecording": "recordings/QUALITY_SECURITY_REVIEW",
+  "Provenance": "Community Lab version 1 local fixture",
+  "RecordingSHA256": "db6ffa5bd55561ee6237c36674a5bd2becf6e435eaa0c67add817a3012c38d92"
+}

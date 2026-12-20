@@ -1,0 +1,715 @@
+{
+  "Version": 1,
+  "ScenarioID": "QUALITY_SECURITY_REVIEW",
+  "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+  "ProjectID": "lab-s05-e380ab9e-c5bb-4b60-b81c-03eda9c75b11",
+  "Provenance": {
+    "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+    "MissionSnapshotSHA256": "7874cef2767fbb0dc2301bebd2e3f3eeeb318109ffcf2e3083941724281c8197",
+    "EventJournalSHA256": "b3d6865d8bb18c8fe92f6e67b6c5a3eea1c2a4cfc368dc653fa124b1d02e0eb0",
+    "OutputJournalSHA256": "aa9dd3434dc4c3158fcf5f4ec8b29407980830c99c2b3103e0b1fc554ef4f471",
+    "SupervisorJournalSHA256": "c6a04155d1c7784d9ecfb6b3b752d89d205c87a68634658633862e4c6aae07d5"
+  },
+  "Result": {
+    "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+    "ProjectID": "lab-s05-e380ab9e-c5bb-4b60-b81c-03eda9c75b11",
+    "Status": "SUCCESS",
+    "OriginalPromptSHA256": "2daa42d15f1ad2da6a79457f08b5f66eb99c4528d09eed12deb0a997b26ff466",
+    "StartedAt": "2026-11-21T10:56:58.413Z",
+    "FinishedAt": "2026-11-21T10:57:07.069Z",
+    "Supervisor": [
+      {
+        "Phase": "DECOMPOSITION",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-aa0ef508-3aee-4c15-85d0-e3ca59b832b4",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      },
+      {
+        "Phase": "FINAL_REVIEW",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-5a0d461e-6b1d-421f-aa58-a7003c2eb18d",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    ],
+    "Tasks": [
+      {
+        "TaskID": "sanitize",
+        "Kind": "coding",
+        "Status": "SUCCESS",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": "worker-0",
+        "Attempt": 1,
+        "EvidenceSHA256": "fc0801d2f2de2e6012b21fc52e93e0eb8a8ff1b794d8af2a9a1a91302fa84e52",
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Provider": "local",
+        "RequestedModel": "deterministic-fixture",
+        "Title": "sanitize",
+        "Dependencies": [],
+        "StartedAt": "2026-11-21T10:56:58.428Z",
+        "FinishedAt": "2026-11-21T10:57:03.958Z",
+        "Artifacts": [
+          "labels.mjs"
+        ],
+        "FailureReason": null
+      },
+      {
+        "TaskID": "review",
+        "Kind": "coding",
+        "Status": "SUCCESS",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": "worker-1",
+        "Attempt": 1,
+        "EvidenceSHA256": "5dfc47918c1b035c11f4ed422876faf88a2d4600d79bb64b2c856f8c93d19029",
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Provider": "local",
+        "RequestedModel": "deterministic-fixture",
+        "Title": "review",
+        "Dependencies": [],
+        "StartedAt": "2026-11-21T10:56:58.439Z",
+        "FinishedAt": "2026-11-21T10:57:04.269Z",
+        "Artifacts": [
+          "labels.test.mjs"
+        ],
+        "FailureReason": null
+      },
+      {
+        "TaskID": "integration",
+        "Kind": "integration",
+        "Status": "SUCCESS",
+        "ExecutionID": null,
+        "WorkerID": null,
+        "Attempt": 1,
+        "EvidenceSHA256": null,
+        "Verification": {
+          "Artifacts": true,
+          "Tests": true,
+          "Reviewer": true
+        },
+        "Identity": {
+          "Provider": null,
+          "ProfileID": "DEMO_LOCAL_FIXTURE",
+          "RequestedModel": null,
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": null,
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        },
+        "Title": "Integrate worker branches",
+        "Dependencies": [
+          "sanitize",
+          "review"
+        ],
+        "StartedAt": "2026-11-21T10:57:04.927Z",
+        "FinishedAt": "2026-11-21T10:57:06.676Z",
+        "Artifacts": [
+          "integration"
+        ],
+        "FailureReason": null,
+        "BaseAdvanced": true
+      }
+    ]
+  },
+  "Timeline": [
+    {
+      "At": "2026-11-21T10:56:58.373Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "DECOMPOSITION",
+        "Status": "RUNNING",
+        "ExecutionID": "supervisor-aa0ef508-3aee-4c15-85d0-e3ca59b832b4",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:56:58.391Z",
+      "Type": "MISSION_CREATED"
+    },
+    {
+      "At": "2026-11-21T10:56:58.394Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "DECOMPOSITION",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-aa0ef508-3aee-4c15-85d0-e3ca59b832b4",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:56:58.413Z",
+      "Type": "MISSION_STATUS",
+      "Status": "RUNNING"
+    },
+    {
+      "At": "2026-11-21T10:56:58.423Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "sanitize"
+    },
+    {
+      "At": "2026-11-21T10:56:58.425Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "review"
+    },
+    {
+      "At": "2026-11-21T10:56:58.428Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "sanitize"
+    },
+    {
+      "At": "2026-11-21T10:56:58.439Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "review"
+    },
+    {
+      "At": "2026-11-21T10:56:58.439Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:56:58.439Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 1,
+        "EventType": "WORKER_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:56:58.443Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:56:58.443Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 2,
+        "EventType": "WORKER_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:56:58.949Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:56:58.949Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 3,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:56:59.140Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:56:59.140Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 4,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.156Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.156Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 5,
+        "EventType": "FILE_CHANGED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.159Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.159Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 6,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.470Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.470Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 7,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.790Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.790Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 8,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.799Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.799Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 9,
+        "EventType": "FILE_CHANGED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.800Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.800Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 10,
+        "EventType": "AGENT_MESSAGE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.961Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.961Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 11,
+        "EventType": "PROCESS_EXITED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.964Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.964Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 12,
+        "EventType": "PROCESS_EXITED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.966Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.966Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 13,
+        "EventType": "FINAL_RESPONSE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:00.967Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:00.967Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 14,
+        "EventType": "FINAL_RESPONSE"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:01.127Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:01.127Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 15,
+        "EventType": "STRUCTURED_OUTPUT_VALIDATED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:01.292Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:01.292Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 16,
+        "EventType": "STRUCTURED_OUTPUT_VALIDATED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:01.296Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:01.296Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 17,
+        "EventType": "TEST_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:01.297Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:01.297Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 18,
+        "EventType": "TEST_STARTED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:01.715Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:01.715Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 19,
+        "EventType": "TEST_COMPLETED",
+        "ExitCode": 0,
+        "Test": "check-sanitize"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:01.726Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:01.726Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 20,
+        "EventType": "TEST_COMPLETED",
+        "ExitCode": 0,
+        "Test": "check-review"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:01.901Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:01.901Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 21,
+        "EventType": "TEST_DEBT_OBSERVED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:02.101Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:02.101Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 22,
+        "EventType": "TEST_DEBT_OBSERVED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:02.237Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:02.237Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 23,
+        "EventType": "WORKTREE_SNAPSHOT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:02.276Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:02.276Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 24,
+        "EventType": "WORKTREE_SNAPSHOT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:02.289Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "sanitize"
+    },
+    {
+      "At": "2026-11-21T10:57:02.300Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "review"
+    },
+    {
+      "At": "2026-11-21T10:57:02.490Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:02.490Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": "8e46a2b1-a030-4d17-b388-c18fe7de4fc9",
+        "WorkerID": 0,
+        "Sequence": 25,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:02.852Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:02.852Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": "cd081096-a64f-4180-b051-be00d4974736",
+        "WorkerID": 1,
+        "Sequence": 26,
+        "EventType": "WORKER_HEARTBEAT"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:03.958Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "sanitize"
+    },
+    {
+      "At": "2026-11-21T10:57:03.963Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:03.963Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "sanitize",
+        "ExecutionID": null,
+        "WorkerID": 0,
+        "Sequence": 27,
+        "EventType": "WORKER_FINISHED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:04.269Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "review"
+    },
+    {
+      "At": "2026-11-21T10:57:04.286Z",
+      "Type": "OUTPUT",
+      "Event": {
+        "Timestamp": "2026-11-21T10:57:04.286Z",
+        "MissionID": "mission-9f6473e0-8c98-408b-a85e-538403650525",
+        "TaskID": "review",
+        "ExecutionID": null,
+        "WorkerID": 1,
+        "Sequence": 28,
+        "EventType": "WORKER_FINISHED"
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:04.647Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "CLAIMED",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:57:04.927Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "RUNNING",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:57:06.037Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "REVIEW",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:57:06.040Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "INTEGRATION",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:57:06.676Z",
+      "Type": "TASK_TRANSITION",
+      "Status": "SUCCESS",
+      "TaskID": "integration"
+    },
+    {
+      "At": "2026-11-21T10:57:06.873Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "FINAL_REVIEW",
+        "Status": "RUNNING",
+        "ExecutionID": "supervisor-5a0d461e-6b1d-421f-aa58-a7003c2eb18d",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:07.063Z",
+      "Type": "SUPERVISOR_UPDATE",
+      "Supervisor": {
+        "Phase": "FINAL_REVIEW",
+        "Status": "SUCCESS",
+        "ExecutionID": "supervisor-5a0d461e-6b1d-421f-aa58-a7003c2eb18d",
+        "Identity": {
+          "Provider": "local",
+          "ProfileID": null,
+          "RequestedModel": "deterministic-fixture",
+          "RuntimeModel": null,
+          "ModelSource": null,
+          "RequestedReasoning": "low",
+          "EffectiveReasoning": null,
+          "Runtime": null,
+          "Tokens": null,
+          "Billed": null
+        }
+      }
+    },
+    {
+      "At": "2026-11-21T10:57:07.069Z",
+      "Type": "MISSION_STATUS",
+      "Status": "SUCCESS"
+    }
+  ]
+}

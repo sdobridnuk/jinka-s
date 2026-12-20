@@ -1,0 +1,17 @@
+{
+  "Version": "reputation-v1",
+  "MaxAdjustment": 20,
+  "L1BonusCap": 4,
+  "ConfidenceSamples": 8,
+  "Weights": {
+    "TASK_FIRST_PASS": 1,
+    "L3_VERIFIED_SUCCESS": 2,
+    "FASTER_THAN_BASELINE": 1,
+    "COST_EFFICIENT_SUCCESS": 1,
+    "TASK_FAILED": -2,
+    "MODEL_RETRY_REQUIRED": -1,
+    "INTEGRATION_FAILURE": -3,
+    "CONTRACT_VIOLATION": -4,
+    "CRITICAL_ROLLBACK": -6
+  }
+}

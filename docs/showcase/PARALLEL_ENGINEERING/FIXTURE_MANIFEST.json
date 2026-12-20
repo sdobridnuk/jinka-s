@@ -1,0 +1,47 @@
+{
+  "ScenarioID": "PARALLEL_ENGINEERING",
+  "Alias": "S03",
+  "Version": 1,
+  "DisplayName": "Independent modules in parallel",
+  "Audience": "Developers and technical community groups",
+  "Description": "Four independent worktrees produce four modules and their tests. Integration runs every check.",
+  "MissionPrompt": "Build four independent measurement conversions and verify them as one library.",
+  "ProjectFixture": "PARALLEL_ENGINEERING",
+  "ExecutionMode": [
+    "local",
+    "live",
+    "replay"
+  ],
+  "WorkerRequirements": 4,
+  "RuntimeRequirements": [
+    "Node 24",
+    "Git",
+    "shared Controller"
+  ],
+  "AuthorizationRequirements": {
+    "local": "LocalFixture only; zero direct API calls",
+    "live": "Controller-verified Supervisor and Workers; authorized billing",
+    "replay": "Read-only verified recording"
+  },
+  "ExpectedEvents": [
+    "WORKER_STARTED",
+    "TEST_COMPLETED",
+    "WORKER_FINISHED"
+  ],
+  "AcceptanceCriteria": [
+    "Four independent worktrees produce four modules and their tests. Integration runs every check."
+  ],
+  "ScenePlan": [
+    "INTRO",
+    "MISSION_SUBMITTED",
+    "PLANNING",
+    "WORKERS_RUNNING",
+    "TESTING",
+    "INTEGRATION",
+    "RESULT",
+    "ERROR_OR_RECOVERY"
+  ],
+  "FallbackRecording": "recordings/PARALLEL_ENGINEERING",
+  "Provenance": "Community Lab version 1 local fixture",
+  "RecordingSHA256": "d94df1aa0c4e04c4e69dc90e97e1353533a1f40dca50b55b5542ad56a66a9b55"
+}

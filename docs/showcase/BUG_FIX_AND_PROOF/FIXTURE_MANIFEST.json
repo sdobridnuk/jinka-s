@@ -1,0 +1,47 @@
+{
+  "ScenarioID": "BUG_FIX_AND_PROOF",
+  "Alias": "S02",
+  "Version": 1,
+  "DisplayName": "A failing example and its fix",
+  "Audience": "Developers and technical community groups",
+  "Description": "The seeded example fails before the change. The repaired function passes the original example and boundary tests.",
+  "MissionPrompt": "Fix the off-by-one error in pageCount and add a regression test for exact page boundaries.",
+  "ProjectFixture": "BUG_FIX_AND_PROOF",
+  "ExecutionMode": [
+    "local",
+    "live",
+    "replay"
+  ],
+  "WorkerRequirements": 2,
+  "RuntimeRequirements": [
+    "Node 24",
+    "Git",
+    "shared Controller"
+  ],
+  "AuthorizationRequirements": {
+    "local": "LocalFixture only; zero direct API calls",
+    "live": "Controller-verified Supervisor and Workers; authorized billing",
+    "replay": "Read-only verified recording"
+  },
+  "ExpectedEvents": [
+    "WORKER_STARTED",
+    "TEST_COMPLETED",
+    "WORKER_FINISHED"
+  ],
+  "AcceptanceCriteria": [
+    "The seeded example fails before the change. The repaired function passes the original example and boundary tests."
+  ],
+  "ScenePlan": [
+    "INTRO",
+    "MISSION_SUBMITTED",
+    "PLANNING",
+    "WORKERS_RUNNING",
+    "TESTING",
+    "INTEGRATION",
+    "RESULT",
+    "ERROR_OR_RECOVERY"
+  ],
+  "FallbackRecording": "recordings/BUG_FIX_AND_PROOF",
+  "Provenance": "Community Lab version 1 local fixture",
+  "RecordingSHA256": "b951670eda8c59d65eb7f7a82954527b5a2d617c7d8fb206be2218b226386629"
+}

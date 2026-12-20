@@ -1,0 +1,47 @@
+{
+  "ScenarioID": "IDEA_TO_CODE",
+  "Alias": "S01",
+  "Version": 1,
+  "DisplayName": "From an idea to a working API",
+  "Audience": "Developers and technical community groups",
+  "Description": "Four isolated Workers implement the API, validation, tests and README; the integrated HTTP test passes.",
+  "MissionPrompt": "Build a small local Tasks REST API. Support GET /health, GET /tasks and POST /tasks. Validate that a task title is a nonempty string. Add built-in Node tests for valid and invalid requests, and a README with the contract. Use no external services.",
+  "ProjectFixture": "IDEA_TO_CODE",
+  "ExecutionMode": [
+    "local",
+    "live",
+    "replay"
+  ],
+  "WorkerRequirements": 4,
+  "RuntimeRequirements": [
+    "Node 24",
+    "Git",
+    "shared Controller"
+  ],
+  "AuthorizationRequirements": {
+    "local": "LocalFixture only; zero direct API calls",
+    "live": "Controller-verified Supervisor and Workers; authorized billing",
+    "replay": "Read-only verified recording"
+  },
+  "ExpectedEvents": [
+    "WORKER_STARTED",
+    "TEST_COMPLETED",
+    "WORKER_FINISHED"
+  ],
+  "AcceptanceCriteria": [
+    "Four isolated Workers implement the API, validation, tests and README; the integrated HTTP test passes."
+  ],
+  "ScenePlan": [
+    "INTRO",
+    "MISSION_SUBMITTED",
+    "PLANNING",
+    "WORKERS_RUNNING",
+    "TESTING",
+    "INTEGRATION",
+    "RESULT",
+    "ERROR_OR_RECOVERY"
+  ],
+  "FallbackRecording": "recordings/IDEA_TO_CODE",
+  "Provenance": "Accepted Level B mission mission-4a9f5962-94c2-4084-9370-5f610d0dec1c at 4854a672c4ea46a8ee79f31adcf1075ccd92b46c",
+  "RecordingSHA256": "4cbb5c9e323cecf8e8fb5f687ac1796a327dbb586ef95116433fc5b95347e6c2"
+}

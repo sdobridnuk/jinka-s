@@ -1,0 +1,47 @@
+{
+  "ScenarioID": "WORKER_FAILURE_RECOVERY",
+  "Alias": "S04",
+  "Version": 1,
+  "DisplayName": "A Worker fails safely",
+  "Audience": "Developers and technical community groups",
+  "Description": "The failing Worker exits nonzero, the independent task succeeds, and integration is fenced. Recovery requires an owner decision.",
+  "MissionPrompt": "Demonstrate a local Worker failure, preserve its error and complete the independent task. Show the recovery decision.",
+  "ProjectFixture": "WORKER_FAILURE_RECOVERY",
+  "ExecutionMode": [
+    "local",
+    "live",
+    "replay"
+  ],
+  "WorkerRequirements": 2,
+  "RuntimeRequirements": [
+    "Node 24",
+    "Git",
+    "shared Controller"
+  ],
+  "AuthorizationRequirements": {
+    "local": "LocalFixture only; zero direct API calls",
+    "live": "Controller-verified Supervisor and Workers; authorized billing",
+    "replay": "Read-only verified recording"
+  },
+  "ExpectedEvents": [
+    "WORKER_STARTED",
+    "TEST_COMPLETED",
+    "WORKER_FINISHED"
+  ],
+  "AcceptanceCriteria": [
+    "The failing Worker exits nonzero, the independent task succeeds, and integration is fenced. Recovery requires an owner decision."
+  ],
+  "ScenePlan": [
+    "INTRO",
+    "MISSION_SUBMITTED",
+    "PLANNING",
+    "WORKERS_RUNNING",
+    "TESTING",
+    "INTEGRATION",
+    "RESULT",
+    "ERROR_OR_RECOVERY"
+  ],
+  "FallbackRecording": "recordings/WORKER_FAILURE_RECOVERY",
+  "Provenance": "Community Lab version 1 local fixture",
+  "RecordingSHA256": "01ea71db41e646d8aaeacbd3560c39882ca37dfb160dc233f2d6e183319cb502"
+}

@@ -1,0 +1,189 @@
+# SPDX-License-Identifier: MIT
+name: Qualify Jinka S public distribution
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Immutable release version without the v prefix
+        required: true
+        type: string
+permissions:
+  contents: read
+env:
+  RELEASE_VERSION: ${{ inputs.version }}
+  RELEASE_TAG: v${{ inputs.version }}
+  npm_config_registry: https://registry.npmjs.org/
+  npm_config_audit: 'false'
+  npm_config_fund: 'false'
+jobs:
+  platform:
+    if: github.repository == 'sdobridnuk/jinka-s' && github.ref == format('refs/tags/v{0}', inputs.version)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2022
+            platform: win32-x64
+          - runner: ubuntu-24.04
+            platform: linux-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+          architecture: x64
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check committed public source
+        run: |
+          mkdir public-tree
+          git archive HEAD | tar -xf - -C public-tree
+          node scripts/distribution/audit-public.mjs --kind source --root public-tree
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - if: runner.os == 'Windows'
+        run: npm run build:jobhost
+      - name: Pack official x64 component
+        run: |
+          source="$(node -p "require('./jinka-source.json').sourceCommit")"
+          tree="$(node -p "require('./jinka-source.json').sourceTree")"
+          node scripts/distribution/pack.mjs platform --edition public --version "$RELEASE_VERSION" \
+            --tag "$RELEASE_TAG" --source-sha "$source" --source-tree "$tree" --out platform-artifacts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: platform-${{ matrix.platform }}
+          path: platform-artifacts
+          if-no-files-found: error
+  root:
+    needs: platform
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: platform-*
+          path: release
+          merge-multiple: true
+      - name: Pack shared public source
+        run: |
+          source="$(node -p "require('./jinka-source.json').sourceCommit")"
+          tree="$(node -p "require('./jinka-source.json').sourceTree")"
+          mkdir "$RUNNER_TEMP/public-tree"
+          git archive HEAD | tar -xf - -C "$RUNNER_TEMP/public-tree"
+          git archive --format=tar.gz --prefix=source/ --output=release/jinka-s-source.tar.gz HEAD
+          node scripts/distribution/pack.mjs root --edition public --version "$RELEASE_VERSION" \
+            --tag "$RELEASE_TAG" --source-sha "$source" --source-tree "$tree" --out release \
+            --platform-dir release --source-root "$RUNNER_TEMP/public-tree"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-packages
+          path: release
+          if-no-files-found: error
+  qualify:
+    needs: root
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2022
+            platform: win32-x64
+          - runner: ubuntu-24.04
+            platform: linux-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+          architecture: x64
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: public-packages
+          path: packages
+      - name: Install by npm name and run the installed mission
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          mkdir release
+          source="$(node -p "require('./jinka-source.json').sourceCommit")"
+          node scripts/distribution/ci-qualify.mjs --edition public --version "$RELEASE_VERSION" \
+            --source "$source" --directory packages --out "release/install-$PLATFORM.json" \
+            --sbom "release/sbom-$PLATFORM.cdx.json" \
+            --synthetic-test test/server/distribution-connectors.test.mjs
+      - name: Build and verify the portable recovery archive
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          source="$(node -p "require('./jinka-source.json').sourceCommit")"
+          tree="$(node -p "require('./jinka-source.json').sourceTree")"
+          node scripts/distribution/ci-node-runtime.mjs runtime-node
+          node --input-type=module -e '
+            import {writeFileSync} from "node:fs";
+            import {fileDigest} from "./scripts/distribution/ci-common.mjs";
+            const Platform = process.env.PLATFORM;
+            const SHA256 = await fileDigest(process.platform === "win32" ? "runtime-node/node.exe" : "runtime-node/bin/node");
+            writeFileSync("release/node-" + Platform + ".json", JSON.stringify({Platform,Version:"24.19.0",SHA256})+"\n");
+          '
+          node scripts/distribution/ci-portable.mjs --edition public --version "$RELEASE_VERSION" \
+            --tag "$RELEASE_TAG" --source-sha "$source" --source-tree "$tree" --out release \
+            --package-dir packages --node-root runtime-node --source-archive packages/jinka-s-source.tar.gz
+          node scripts/distribution/ci-offline.mjs --archive "release/jinka-s-$RELEASE_VERSION-$PLATFORM.portable.tar.gz" \
+            --source "$source" --version "$RELEASE_VERSION" --out "release/offline-$PLATFORM.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualified-${{ matrix.platform }}
+          path: release
+          if-no-files-found: error
+  seal:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: public-packages
+          path: release
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: qualified-*
+          path: release
+          merge-multiple: true
+      - name: Audit exact distributable files and seal manifest
+        run: |
+          node scripts/distribution/public-release.mjs seal --directory release \
+            --version "$RELEASE_VERSION" --tag "$RELEASE_TAG" --public-commit "$GITHUB_SHA" \
+            --source-manifest jinka-source.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: jinka-s-qualified
+          path: release
+          if-no-files-found: error

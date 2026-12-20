@@ -1,0 +1,529 @@
+[
+  {
+    "ScenarioID": "S01",
+    "MissionID": "mission-22c536d6-fd79-45bb-9640-526a48d354a6",
+    "ExecutionMode": "LOCAL",
+    "Commit": "da1f9749224e1d84c2942b91906685ee7382659d",
+    "Duration": 90.366333,
+    "Resolution": "1920x1080",
+    "FPS": 30,
+    "FileSize": 3996044,
+    "SHA256": "03973d7d8b23bb1c9077e33f17fb837fbf54ed1e42c17e4a261546fb9a688c15",
+    "IntegrationResult": "SUCCESS",
+    "MissionResult": "SUCCESS",
+    "Workers": 4,
+    "RequestedWorkerSlots": 2,
+    "TestsPassed": 4,
+    "TestsFailed": 0,
+    "JournalSHA256": "4f60fe4c956a8136c4b39034f4fba128c8e3fe1ffe7dc90fca20981a642a2756",
+    "JournalReference": "mission-22c536d6-fd79-45bb-9640-526a48d354a6/output.jsonl",
+    "FinalScreenSeconds": 12.5,
+    "Frames": {
+      "start": {
+        "File": "S01/start.png",
+        "Time": 0.946,
+        "SHA256": "da893daaecadfad0b235cc2c29a95e4b6d91fa0a8cbeefea4f03491aa8fd9d31"
+      },
+      "parallel": {
+        "File": "S01/parallel-workers.png",
+        "Time": 3.25,
+        "SHA256": "a7d3241210841c69c4d4f914c75e0c3ab80009b7c392fb349e4cae36875d691a"
+      },
+      "result": {
+        "File": "S01/result.png",
+        "Time": 87.366,
+        "SHA256": "4a3674cb97026a3c3f9bda024e9e9933b9c0252fc484496590b9111e12fb5711"
+      }
+    },
+    "AcceptanceStatus": "VERIFIED_SUCCESS",
+    "File": "S01_Idea_to_Code.mp4",
+    "CheckedFramesAt4FPS": 362,
+    "DecodedFramesChecked": 2712,
+    "AudioStreams": 0,
+    "VideoCodec": "H.264",
+    "Executions": [
+      {
+        "TaskID": "api",
+        "Status": "SUCCESS",
+        "ExecutionID": "b0228699-5b17-4b61-983e-e763a0adb78c",
+        "WorkerProcessID": 161148,
+        "ProcessCreatedAt": "2026-11-21T12:12:13.6962018Z",
+        "ProcessExit": 0,
+        "StartSequence": 1,
+        "ProcessExitSequence": 30,
+        "Tests": [
+          {
+            "Command": "check-api",
+            "ExitCode": 0,
+            "Sequence": 36
+          }
+        ],
+        "EvidenceSHA256": "8f40c03aa7b1984497ad8ebe914a681d1912be386b019da5be9ab7f472e8fdf7"
+      },
+      {
+        "TaskID": "validation",
+        "Status": "SUCCESS",
+        "ExecutionID": "7b4415c6-7e7d-4b29-9172-f9c4d40c849e",
+        "WorkerProcessID": 148296,
+        "ProcessCreatedAt": "2026-11-21T12:12:14.1627914Z",
+        "ProcessExit": 0,
+        "StartSequence": 2,
+        "ProcessExitSequence": 17,
+        "Tests": [
+          {
+            "Command": "check-validation",
+            "ExitCode": 0,
+            "Sequence": 23
+          }
+        ],
+        "EvidenceSHA256": "053a7b1eac787b80eaaacbdf8b2f9e245b486f31360d1a40c601f1390fa549e7"
+      },
+      {
+        "TaskID": "tests",
+        "Status": "SUCCESS",
+        "ExecutionID": "fcc1b436-b530-414d-b85c-a6153f5afec4",
+        "WorkerProcessID": 119356,
+        "ProcessCreatedAt": "2026-11-21T12:12:34.5786148Z",
+        "ProcessExit": 0,
+        "StartSequence": 42,
+        "ProcessExitSequence": 72,
+        "Tests": [
+          {
+            "Command": "check-tests",
+            "ExitCode": 0,
+            "Sequence": 87
+          }
+        ],
+        "EvidenceSHA256": "c4abe8ed89af18b663b9b8937ee1b1b0d47ec78e67e1fab1a1487a0f8c109f38"
+      },
+      {
+        "TaskID": "docs",
+        "Status": "SUCCESS",
+        "ExecutionID": "befcb5aa-00d9-4b52-9183-1a5ba7533648",
+        "WorkerProcessID": 73648,
+        "ProcessCreatedAt": "2026-11-21T12:12:38.1864294Z",
+        "ProcessExit": 0,
+        "StartSequence": 48,
+        "ProcessExitSequence": 77,
+        "Tests": [
+          {
+            "Command": "check-docs",
+            "ExitCode": 0,
+            "Sequence": 88
+          }
+        ],
+        "EvidenceSHA256": "264169ebb7a89f105d322bf2d417b7e04fcc89e24804372ae3254d9ec2835ba8"
+      }
+    ],
+    "ProjectID": "lab-s01-8e8156be-6528-4fd1-8169-1b2509b8d64a",
+    "MissionStartedAt": "2026-11-21T12:12:13.026Z",
+    "MissionFinishedAt": "2026-11-21T12:13:27.905Z",
+    "CLIExitCode": 0,
+    "OBSProfile": "Jinka ScreenPlay Recording",
+    "OBSCollection": "Jinka Community Lab",
+    "Capture": "WGC window capture",
+    "JournalEvents": 107,
+    "ExecutionSourceLabel": "LOCAL FIXTURE \u00b7 n/a",
+    "CaptureActiveBeforeSubmit": true
+  },
+  {
+    "ScenarioID": "S02",
+    "MissionID": "mission-b73f46a2-141d-4569-8127-936f80433043",
+    "ExecutionMode": "LOCAL",
+    "Commit": "da1f9749224e1d84c2942b91906685ee7382659d",
+    "Duration": 38.766,
+    "Resolution": "1920x1080",
+    "FPS": 30,
+    "FileSize": 1578719,
+    "SHA256": "1b794811737e30886d5aa0c3c353dbe2582f4ee13e3c1e60bd8ad2ed89e9bc52",
+    "IntegrationResult": "SUCCESS",
+    "MissionResult": "SUCCESS",
+    "Workers": 2,
+    "TestsPassed": 2,
+    "TestsFailed": 0,
+    "JournalSHA256": "07975a533723136a16eab6fc3b1e04c7adcbaae3405759330f9cd8554b813dbb",
+    "JournalReference": "mission-b73f46a2-141d-4569-8127-936f80433043/output.jsonl",
+    "FinalScreenSeconds": 12.25,
+    "Frames": {
+      "start": {
+        "File": "S02/start.png",
+        "Time": 0.966,
+        "SHA256": "3902616964dafe05731850e025f4b2c28cfc97d2f31f38471ebf6cbddc178b68"
+      },
+      "parallel": {
+        "File": "S02/parallel-workers.png",
+        "Time": 3.75,
+        "SHA256": "d829a7735fcb3038265600c69fc83967f48bccc2fe2030fd1185c2f7b1aba8ea"
+      },
+      "result": {
+        "File": "S02/result.png",
+        "Time": 35.766,
+        "SHA256": "23577cbf966711fde98f2c2e8dc552e292448ecb6cc6f0400fff51040be940b5"
+      }
+    },
+    "AcceptanceStatus": "VERIFIED_SUCCESS",
+    "File": "S02_Bug_Fix_and_Proof.mp4",
+    "CheckedFramesAt4FPS": 155,
+    "AudioStreams": 0,
+    "VideoCodec": "H.264",
+    "DecodedFramesChecked": 1164,
+    "Executions": [
+      {
+        "TaskID": "fix",
+        "Status": "SUCCESS",
+        "ExecutionID": "5ec5e6cb-0b76-4fac-bb46-08dda8259401",
+        "WorkerProcessID": 2620,
+        "ProcessCreatedAt": "2026-11-21T12:05:13.1388404Z",
+        "ProcessExit": 0,
+        "StartSequence": 1,
+        "ProcessExitSequence": 11,
+        "Tests": [
+          {
+            "Command": "check-fix",
+            "ExitCode": 0,
+            "Sequence": 21
+          }
+        ],
+        "EvidenceSHA256": "de5010a5784e02259e766610bc4cbebf463a8e2c2660bb507a80e93084988caa"
+      },
+      {
+        "TaskID": "proof",
+        "Status": "SUCCESS",
+        "ExecutionID": "65abec2a-a97a-4825-8eeb-c90ceefba8cf",
+        "WorkerProcessID": 27260,
+        "ProcessCreatedAt": "2026-11-21T12:05:13.6032203Z",
+        "ProcessExit": 0,
+        "StartSequence": 2,
+        "ProcessExitSequence": 14,
+        "Tests": [
+          {
+            "Command": "check-proof",
+            "ExitCode": 0,
+            "Sequence": 23
+          }
+        ],
+        "EvidenceSHA256": "6dae2d18ffbe117a60ea9d0ef4269a93042f840b1ae53d591037aee2484f4ed8"
+      }
+    ],
+    "ProjectID": "lab-s02-70a01d84-32e1-4133-8821-d801a80ba2d8",
+    "RequestedWorkerSlots": 2,
+    "MissionStartedAt": "2026-11-21T12:05:12.428Z",
+    "MissionFinishedAt": "2026-11-21T12:05:28.967Z",
+    "CLIExitCode": 0,
+    "OBSProfile": "Jinka ScreenPlay Recording",
+    "OBSCollection": "Jinka Community Lab",
+    "Capture": "WGC window capture",
+    "JournalEvents": 33,
+    "ExecutionSourceLabel": "LOCAL FIXTURE \u00b7 n/a",
+    "CaptureActiveBeforeSubmit": true
+  },
+  {
+    "ScenarioID": "S03",
+    "MissionID": "mission-d1fe2921-67ab-4620-bbfa-7837a40dd439",
+    "ExecutionMode": "LOCAL",
+    "Commit": "da1f9749224e1d84c2942b91906685ee7382659d",
+    "Duration": 68.899333,
+    "Resolution": "1920x1080",
+    "FPS": 30,
+    "FileSize": 3114540,
+    "SHA256": "b0f79ecf6430b9ef6e98ed18cf4941a35b42ed905a553665738a134a36283f26",
+    "IntegrationResult": "SUCCESS",
+    "MissionResult": "SUCCESS",
+    "Workers": 4,
+    "RequestedWorkerSlots": 2,
+    "TestsPassed": 4,
+    "TestsFailed": 0,
+    "JournalSHA256": "b93bf561d447f2e3b001d387c4ed8a5ebce3463353f02b2d43a2f7a4dcd4adc3",
+    "JournalReference": "mission-d1fe2921-67ab-4620-bbfa-7837a40dd439/output.jsonl",
+    "FinalScreenSeconds": 12.5,
+    "Frames": {
+      "start": {
+        "File": "S03/start.png",
+        "Time": 0.912,
+        "SHA256": "237715ed55641028dd2300528de69fea3e93633ab65485d5971e45921a613c43"
+      },
+      "parallel": {
+        "File": "S03/parallel-workers.png",
+        "Time": 3.25,
+        "SHA256": "55bcae28a279409db8824459a4433ee4f1390e8a1fa54a49bc42c717a69ff320"
+      },
+      "result": {
+        "File": "S03/result.png",
+        "Time": 65.899,
+        "SHA256": "e1ee9f599e89f2c9d32bbc7c1e659eeb51a144f2c7a9c84912d30a98a40b54f1"
+      }
+    },
+    "AcceptanceStatus": "VERIFIED_SUCCESS",
+    "File": "S03_Parallel_Engineering.mp4",
+    "CheckedFramesAt4FPS": 276,
+    "DecodedFramesChecked": 2067,
+    "AudioStreams": 0,
+    "VideoCodec": "H.264",
+    "Executions": [
+      {
+        "TaskID": "minutes",
+        "Status": "SUCCESS",
+        "ExecutionID": "51285573-2dc2-4bab-a6e7-3762aa454ef2",
+        "WorkerProcessID": 114316,
+        "ProcessCreatedAt": "2026-11-21T12:14:03.2683458Z",
+        "ProcessExit": 0,
+        "StartSequence": 1,
+        "ProcessExitSequence": 13,
+        "Tests": [
+          {
+            "Command": "check-minutes",
+            "ExitCode": 0,
+            "Sequence": 23
+          }
+        ],
+        "EvidenceSHA256": "f11c54501d148d2a6d4566c47021bbe72d85e708e4efed1752a18580690fb033"
+      },
+      {
+        "TaskID": "hours",
+        "Status": "SUCCESS",
+        "ExecutionID": "96eeaca6-911b-4310-ba73-57e8c19ecd9c",
+        "WorkerProcessID": 146156,
+        "ProcessCreatedAt": "2026-11-21T12:14:03.8527959Z",
+        "ProcessExit": 0,
+        "StartSequence": 2,
+        "ProcessExitSequence": 14,
+        "Tests": [
+          {
+            "Command": "check-hours",
+            "ExitCode": 0,
+            "Sequence": 27
+          }
+        ],
+        "EvidenceSHA256": "6764ff7826d91538d9a0cd9d20a7110a4cf83792f1aa94d65a9cf0fb404ddf69"
+      },
+      {
+        "TaskID": "days",
+        "Status": "SUCCESS",
+        "ExecutionID": "7b1ef33e-65e9-40db-aee7-5a598be91450",
+        "WorkerProcessID": 135740,
+        "ProcessCreatedAt": "2026-11-21T12:14:15.9100946Z",
+        "ProcessExit": 0,
+        "StartSequence": 36,
+        "ProcessExitSequence": 56,
+        "Tests": [
+          {
+            "Command": "check-days",
+            "ExitCode": 0,
+            "Sequence": 67
+          }
+        ],
+        "EvidenceSHA256": "2b0ebff03e12dcfdfb412f8a229db67f7d2586a2953dc83daefa562eeaf5bd93"
+      },
+      {
+        "TaskID": "weeks",
+        "Status": "SUCCESS",
+        "ExecutionID": "58aaf0dd-3028-4594-a6f9-19db0a0101c6",
+        "WorkerProcessID": 159416,
+        "ProcessCreatedAt": "2026-11-21T12:14:16.4138384Z",
+        "ProcessExit": 0,
+        "StartSequence": 38,
+        "ProcessExitSequence": 55,
+        "Tests": [
+          {
+            "Command": "check-weeks",
+            "ExitCode": 0,
+            "Sequence": 68
+          }
+        ],
+        "EvidenceSHA256": "6401b3bb5ffc5e2d5994d45c857ac47c6eb0b577ae2c31aaf302d3ea75ad4a1f"
+      }
+    ],
+    "ProjectID": "lab-s03-30ef0b05-3afe-47cb-8604-c70665100a12",
+    "MissionStartedAt": "2026-11-21T12:14:02.533Z",
+    "MissionFinishedAt": "2026-11-21T12:14:55.997Z",
+    "CLIExitCode": 0,
+    "OBSProfile": "Jinka ScreenPlay Recording",
+    "OBSCollection": "Jinka Community Lab",
+    "Capture": "WGC window capture",
+    "JournalEvents": 90,
+    "ExecutionSourceLabel": "LOCAL FIXTURE \u00b7 n/a",
+    "CaptureActiveBeforeSubmit": true
+  },
+  {
+    "ScenarioID": "S04",
+    "MissionID": "mission-c536dcc1-e380-42f5-aa64-e9640bf456c1",
+    "ExecutionMode": "LOCAL",
+    "Commit": "da1f9749224e1d84c2942b91906685ee7382659d",
+    "Duration": 33.499333,
+    "Resolution": "1920x1080",
+    "FPS": 30,
+    "FileSize": 1475053,
+    "SHA256": "da9493e45514e985871b6940ab1c6d3fa870e632e45bc91db7ef7435ef21ce7a",
+    "IntegrationResult": "BLOCKED",
+    "MissionResult": "FAILED",
+    "Workers": 2,
+    "TestsPassed": 1,
+    "TestsFailed": 1,
+    "JournalSHA256": "829780bf3cf38b448dcb943dd37749c0c194e5aad53e97ba875712ab0c7e9cba",
+    "JournalReference": "mission-c536dcc1-e380-42f5-aa64-e9640bf456c1/output.jsonl",
+    "FinalScreenSeconds": 12.25,
+    "Frames": {
+      "start": {
+        "File": "S04/start.png",
+        "Time": 0.985,
+        "SHA256": "02be2974cdb98f2b51707fe93700d5a3bd82f2b79da5c0d30bffd39043ff87e1"
+      },
+      "parallel": {
+        "File": "S04/parallel-workers.png",
+        "Time": 3.25,
+        "SHA256": "942078c2e2f13ee4b2015419139a54b7974c93c2bf10ad94564277448164b40d"
+      },
+      "result": {
+        "File": "S04/result.png",
+        "Time": 30.499,
+        "SHA256": "9d4d0ad399c43719b3b80e6913e09c13c2463c21651cf477c783f1290d24e641"
+      }
+    },
+    "AcceptanceStatus": "VERIFIED_DIAGNOSTIC",
+    "File": "S04_Worker_Failure_Recovery.mp4",
+    "CheckedFramesAt4FPS": 134,
+    "AudioStreams": 0,
+    "VideoCodec": "H.264",
+    "DecodedFramesChecked": 1007,
+    "Executions": [
+      {
+        "TaskID": "fault",
+        "Status": "FAILED",
+        "ExecutionID": "70b72ab0-fadb-43da-9c7f-55633a39d357",
+        "WorkerProcessID": 141464,
+        "ProcessCreatedAt": "2026-11-21T12:10:29.0414415Z",
+        "ProcessExit": 23,
+        "StartSequence": 1,
+        "ProcessExitSequence": 10,
+        "Tests": [
+          {
+            "Command": "check-fault",
+            "ExitCode": 1,
+            "Sequence": 20
+          }
+        ],
+        "EvidenceSHA256": null
+      },
+      {
+        "TaskID": "independent",
+        "Status": "SUCCESS",
+        "ExecutionID": "ada9fa16-862c-4335-86ff-f650797ed251",
+        "WorkerProcessID": 26692,
+        "ProcessCreatedAt": "2026-11-21T12:10:29.4789129Z",
+        "ProcessExit": 0,
+        "StartSequence": 2,
+        "ProcessExitSequence": 13,
+        "Tests": [
+          {
+            "Command": "check-independent",
+            "ExitCode": 0,
+            "Sequence": 21
+          }
+        ],
+        "EvidenceSHA256": "0844e1f7fa8971cb6269969adb8258629edf3c9ba8b08e4a2fe55b7ca76a5ec9"
+      }
+    ],
+    "ProjectID": "lab-s04-5c974307-b0a1-43be-8608-a2bce583cb4c",
+    "RequestedWorkerSlots": 2,
+    "MissionStartedAt": "2026-11-21T12:10:28.351Z",
+    "MissionFinishedAt": "2026-11-21T12:10:38.242Z",
+    "CLIExitCode": 1,
+    "OBSProfile": "Jinka ScreenPlay Recording",
+    "OBSCollection": "Jinka Community Lab",
+    "Capture": "WGC window capture",
+    "JournalEvents": 30,
+    "ExecutionSourceLabel": "LOCAL FIXTURE \u00b7 n/a",
+    "CaptureActiveBeforeSubmit": true
+  },
+  {
+    "ScenarioID": "S05",
+    "MissionID": "mission-464b1b27-d438-4b26-9886-65dffef38eee",
+    "ExecutionMode": "LOCAL",
+    "Commit": "da1f9749224e1d84c2942b91906685ee7382659d",
+    "Duration": 38.199333,
+    "Resolution": "1920x1080",
+    "FPS": 30,
+    "FileSize": 1631234,
+    "SHA256": "8dca9a64a290e3526c3920e2ff7a881a2912dec8aec6e04763d4faefe3e858f3",
+    "IntegrationResult": "SUCCESS",
+    "MissionResult": "SUCCESS",
+    "Workers": 2,
+    "TestsPassed": 2,
+    "TestsFailed": 0,
+    "JournalSHA256": "5ee46226534076cd08fc94e86f5aed91676a6216fc0acf840ab7aa6e88b3790c",
+    "JournalReference": "mission-464b1b27-d438-4b26-9886-65dffef38eee/output.jsonl",
+    "FinalScreenSeconds": 12.5,
+    "Frames": {
+      "start": {
+        "File": "S05/start.png",
+        "Time": 0.974,
+        "SHA256": "a3b4d1d8073fd49c4c5444729366f70d869dc436aba9b302aed34c476f5eda4e"
+      },
+      "parallel": {
+        "File": "S05/parallel-workers.png",
+        "Time": 3.25,
+        "SHA256": "2fdeb90fdc6a9e7763bccc966c0341eb661fc4a5abca7d686208a8b3d6c5a0ab"
+      },
+      "result": {
+        "File": "S05/result.png",
+        "Time": 35.199,
+        "SHA256": "7c49fe7d02c1f1b692bd1b0f4f0eacb3d24212e57d221b1297180dfb93282525"
+      }
+    },
+    "AcceptanceStatus": "VERIFIED_SUCCESS",
+    "File": "S05_Quality_Security_Review.mp4",
+    "CheckedFramesAt4FPS": 153,
+    "AudioStreams": 0,
+    "VideoCodec": "H.264",
+    "DecodedFramesChecked": 1146,
+    "Executions": [
+      {
+        "TaskID": "sanitize",
+        "Status": "SUCCESS",
+        "ExecutionID": "c74d31eb-ecb7-4982-bc02-7c39aeaa5035",
+        "WorkerProcessID": 65676,
+        "ProcessCreatedAt": "2026-11-21T12:11:14.9121578Z",
+        "ProcessExit": 0,
+        "StartSequence": 1,
+        "ProcessExitSequence": 11,
+        "Tests": [
+          {
+            "Command": "check-sanitize",
+            "ExitCode": 0,
+            "Sequence": 21
+          }
+        ],
+        "EvidenceSHA256": "889488fcce23a4c1ed9b55c5313ef0fb02ffb4c38e75b8efd3cfa2665cee9117"
+      },
+      {
+        "TaskID": "review",
+        "Status": "SUCCESS",
+        "ExecutionID": "15836d08-5d14-4e33-bf95-23f0097a9f0e",
+        "WorkerProcessID": 53524,
+        "ProcessCreatedAt": "2026-11-21T12:11:15.3445339Z",
+        "ProcessExit": 0,
+        "StartSequence": 2,
+        "ProcessExitSequence": 14,
+        "Tests": [
+          {
+            "Command": "check-review",
+            "ExitCode": 0,
+            "Sequence": 23
+          }
+        ],
+        "EvidenceSHA256": "09f31f198d052ac0dd8503db149e56739d3d750d4c3de2bc2e0bc8ce5a23ef2f"
+      }
+    ],
+    "ProjectID": "lab-s05-abe91c31-9c1a-4a68-acec-c221e9d9975a",
+    "RequestedWorkerSlots": 2,
+    "MissionStartedAt": "2026-11-21T12:11:14.222Z",
+    "MissionFinishedAt": "2026-11-21T12:11:30.848Z",
+    "CLIExitCode": 0,
+    "OBSProfile": "Jinka ScreenPlay Recording",
+    "OBSCollection": "Jinka Community Lab",
+    "Capture": "WGC window capture",
+    "JournalEvents": 33,
+    "ExecutionSourceLabel": "LOCAL FIXTURE \u00b7 n/a",
+    "CaptureActiveBeforeSubmit": true
+  }
+]
